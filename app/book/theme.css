@@ -1,0 +1,101 @@
+/* ===========================================================================
+   Booking page theme. Every value the booking styles (book.css) read lives
+   here, scoped to .bk-page so it never collides with the admin's Tailwind
+   tokens. Change the accent and fonts here to rebrand the public page.
+   =========================================================================== */
+
+.bk-page {
+  --accent: #4f46e5;
+  --accent-rgb: 79, 70, 229;
+  --accent-fill: #4f46e5;
+  --on-accent: #ffffff;
+  --fg: #0f172a;
+  --fg-soft: #334155;
+  --fg-muted: #64748b;
+  --fg-faint: #94a3b8;
+  --bg: #f8fafc;
+  --bg-elev: #ffffff;
+  --bg-deep: #f1f5f9;
+  --panel: #ffffff;
+  --panel-strong: #f8fafc;
+  --hair: #e2e8f0;
+  --hair-strong: #cbd5e1;
+  --shadow-rgb: 15, 23, 42;
+  --radius: 18px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(var(--accent-rgb), 0.10), transparent 60%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bk-page {
+    --accent: #a5b4fc;
+    --accent-rgb: 165, 180, 252;
+    --accent-fill: #6366f1;
+    --on-accent: #ffffff;
+    --fg: #f1f5f9;
+    --fg-soft: #cbd5e1;
+    --fg-muted: #94a3b8;
+    --fg-faint: #64748b;
+    --bg: #0b1020;
+    --bg-elev: #111833;
+    --bg-deep: #0d142b;
+    --panel: #141c3a;
+    --panel-strong: #19224a;
+    --hair: rgba(255, 255, 255, 0.08);
+    --hair-strong: rgba(255, 255, 255, 0.14);
+    --shadow-rgb: 0, 0, 0;
+  }
+}
+
+/* Layout */
+.bk-page .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.bk-page .section { padding-block: clamp(32px, 5vw, 64px); }
+.bk-page .section--tight { padding-block: clamp(16px, 3vw, 32px) clamp(40px, 6vw, 80px); }
+
+/* Hero */
+.bk-page .hero { padding-block: clamp(48px, 8vw, 96px) clamp(16px, 3vw, 32px); }
+.bk-page .hero__eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.bk-page .hero__title { margin-top: 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.01em; }
+.bk-page .hero__title em { font-style: italic; color: var(--accent); }
+.bk-page .hero__lede { margin-top: 16px; max-width: 56ch; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: var(--fg-soft); }
+.bk-page .hero__actions { margin-top: 20px; }
+
+/* Buttons and links */
+.bk-page .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; border-radius: 999px; border: 1px solid var(--hair-strong);
+  background: var(--panel); color: var(--fg); font-weight: 600; font-size: 14.5px; cursor: pointer;
+  transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+}
+.bk-page .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.bk-page .btn:disabled { opacity: .55; cursor: not-allowed; }
+.bk-page .btn--primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.bk-page .btn--primary:hover:not(:disabled) { filter: brightness(1.08); }
+.bk-page .btn--lg { padding: 14px 26px; font-size: 15.5px; }
+.bk-page .btn:focus-visible, .bk-page button:focus-visible, .bk-page a:focus-visible, .bk-page input:focus-visible, .bk-page textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.bk-page .tlink { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-soft); font-size: 14.5px; text-decoration: none; }
+.bk-page .tlink:hover { color: var(--accent); }
+.bk-page .tlink .arr { transition: transform .2s var(--ease); }
+.bk-page .tlink:hover .arr { transform: translateX(3px); }
+.bk-page .empty-note { color: var(--fg-soft); }
+
+/* Opt-in checkbox */
+.bk-page .bk__check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--fg-soft); }
+.bk-page .bk__check input { margin-top: 3px; accent-color: var(--accent-fill); }
+
+.bk-page .bk-footer { padding-block: 24px 40px; text-align: center; font-size: 12.5px; color: var(--fg-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-page * { transition: none !important; }
+}
