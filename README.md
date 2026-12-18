@@ -39,6 +39,7 @@ and signed webhooks for everything that happens. One Next.js app and one Postgre
 - [Testing](#testing)
 - [Deployment](#deployment)
 - [Project layout](#project-layout)
+- [Known limits](#known-limits)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License and credit](#license-and-credit)
@@ -375,6 +376,17 @@ tests/                  Vitest: unit and Postgres integration
 ```
 
 ---
+
+## Known limits
+
+Being upfront saves you time:
+
+- **Needs Node.js 22+ and PostgreSQL 14+** (or Docker).
+- **Without `SMTP_HOST`, emails are logged, not sent.** Set up SMTP before using it for real guests.
+- **Google Calendar sync needs a Google Cloud service account** that you create.
+- **Not built yet:** rescheduling from the guest's link, multiple hosts and round-robin, paid bookings, `.ics` attachments without Google Calendar, webhook retries with a delivery log, and an embeddable widget script.
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/slotwise/issues).
 
 ## Roadmap
 
