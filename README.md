@@ -20,8 +20,55 @@ and signed webhooks for everything that happens. One Next.js app and one Postgre
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Slotwise hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Slotwise demo: the public booking page, then the admin overview, bookings, event types and availability" width="88%"></a>
+  <br><sub>Screen recording (20 s). Click for the full-quality MP4. Starts on the public booking page, then signs in to the admin to show bookings, event types and availability.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Slotwise animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-booking-types.png"><img src="docs/assets/01-booking-types.png" alt="Booking page"></a><br><b>Booking page</b><br><sub>Visitors pick a meeting type on your own branded page.</sub></td><td width="50%"><a href="docs/assets/02-booking-calendar.png"><img src="docs/assets/02-booking-calendar.png" alt="Pick a day and time"></a><br><b>Pick a day and time</b><br><sub>Live availability in the visitor's own time zone.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-admin-overview.png"><img src="docs/assets/03-admin-overview.png" alt="Admin overview"></a><br><b>Admin overview</b><br><sub>Bookings, upcoming meetings and event types at a glance.</sub></td><td width="50%"><a href="docs/assets/04-admin-bookings.png"><img src="docs/assets/04-admin-bookings.png" alt="Bookings"></a><br><b>Bookings</b><br><sub>Every booking with its status, guest and notes.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-event-types.png"><img src="docs/assets/05-event-types.png" alt="Event types"></a><br><b>Event types</b><br><sub>Durations, buffers, location, questions and confirmation rules.</sub></td><td width="50%"><a href="docs/assets/06-availability.png"><img src="docs/assets/06-availability.png" alt="Availability"></a><br><b>Availability</b><br><sub>Weekly hours per meeting type, with time zones.</sub></td></tr>
+</table>
+
+### How it works
+
+A visitor picks a meeting type, Slotwise computes free slots from your weekly availability, buffers and existing bookings, and the booking is stored in your database with reminders and follow-ups sent by email.
+
+```mermaid
+flowchart LR
+  A[Visitor opens /book] --> B[Choose event type]
+  B --> C[Slots API<br/>availability - buffers - existing bookings - min notice]
+  C --> D[Pick day + time in own time zone]
+  D --> E[Enter details + custom answers]
+  E --> F[(Postgres booking)]
+  F --> G[Confirmation email]
+  F --> H[Cron: reminders + follow-ups]
+  F --> I[Admin: bookings, cancel, reschedule]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No SMTP server is configured, so no confirmation or reminder emails were sent; the 38 bookings were created by posting dummy guests to the public booking API.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Slotwise](#why-slotwise)
 - [What you get](#what-you-get)
 - [How it works](#how-it-works)
